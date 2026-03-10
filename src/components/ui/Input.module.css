@@ -1,0 +1,89 @@
+.Input__Wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.Input__Label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.Input__Field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.Input__Control {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+}
+
+.Input__Control::placeholder {
+  color: var(--color-neutral-400);
+}
+
+.Input__Control:hover {
+  border-color: var(--color-neutral-400);
+}
+
+.Input__Control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(85, 71, 210, 0.16);
+}
+
+.Input__Control--error {
+  border-color: var(--color-error);
+}
+
+.Input__Control--error:focus {
+  box-shadow: 0 0 0 3px rgba(217, 64, 64, 0.16);
+}
+
+.Input__Control--hasLeft {
+  padding-left: 40px;
+}
+
+.Input__Control--hasRight {
+  padding-right: 40px;
+}
+
+.Input__IconLeft,
+.Input__IconRight {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: var(--color-neutral-500);
+  pointer-events: none;
+}
+
+.Input__IconLeft {
+  left: var(--space-3);
+}
+
+.Input__IconRight {
+  right: var(--space-3);
+}
+
+.Input__Error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+}
+
+.Input__Hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

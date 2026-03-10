@@ -1,0 +1,230 @@
+.Chat {
+  display: flex;
+  height: calc(100vh - var(--header-height) - var(--space-8) * 2);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─── Conversation List ──────────────────────────────────── */
+.Chat__List {
+  width: 300px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-width: 859px) {
+  .Chat__List { width: 100%; }
+  .Chat__Window { display: none; }
+}
+
+.Chat__ListHeader {
+  padding: var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.Chat__Title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.Chat__ConvList {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.Chat__ConvItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition-fast);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.Chat__ConvItem:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.Chat__ConvItem--active {
+  background-color: rgba(85, 71, 210, 0.08);
+}
+
+.Chat__ConvInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.Chat__ConvName {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.Chat__ConvLast {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.Chat__ConvMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.Chat__ConvTime {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.Chat__UnreadBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-1);
+  background-color: var(--color-primary);
+  color: white;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--radius-full);
+}
+
+/* ─── Message Window ─────────────────────────────────────── */
+.Chat__Window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.Chat__WindowHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.Chat__WindowName {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+}
+
+.Chat__WindowPhone {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.Chat__Messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.Chat__Bubble {
+  max-width: 72%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.Chat__Bubble--in { align-self: flex-start; }
+.Chat__Bubble--out { align-self: flex-end; }
+
+.Chat__BubbleText {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+}
+
+.Chat__Bubble--in  .Chat__BubbleText { background-color: var(--color-neutral-100); color: var(--color-text); border-bottom-left-radius: var(--radius-sm); }
+.Chat__Bubble--out .Chat__BubbleText { background-color: var(--color-primary); color: white; border-bottom-right-radius: var(--radius-sm); }
+
+.Chat__BubbleTime {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  align-self: flex-end;
+}
+
+/* ─── Input ──────────────────────────────────────────────── */
+.Chat__Input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.Chat__InputField {
+  flex: 1;
+  height: 40px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-neutral-100);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.Chat__InputField:focus {
+  border-color: var(--color-primary);
+}
+
+.Chat__SendBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.Chat__SendBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.Chat__SendBtn:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+}

@@ -1,0 +1,118 @@
+.AvatarMenu {
+  position: relative;
+}
+
+.AvatarMenu__Trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background-color var(--transition-fast);
+}
+
+.AvatarMenu__Trigger:hover {
+  background-color: var(--color-neutral-100);
+}
+
+.AvatarMenu__Trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.AvatarMenu__Name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 859px) {
+  .AvatarMenu__Name { display: none; }
+}
+
+/* ─── Dropdown ───────────────────────────────────────────── */
+.AvatarMenu__Dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  min-width: 240px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  overflow: hidden;
+  animation: AvatarMenuIn var(--transition-fast) ease;
+}
+
+@keyframes AvatarMenuIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.AvatarMenu__Info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.AvatarMenu__InfoName {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.AvatarMenu__InfoEmail {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.AvatarMenu__Divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 0;
+}
+
+.AvatarMenu__List {
+  list-style: none;
+  padding: var(--space-2) 0;
+}
+
+.AvatarMenu__Item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  text-align: left;
+}
+
+.AvatarMenu__Item:hover {
+  background-color: var(--color-neutral-100);
+}
+
+.AvatarMenu__Item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.AvatarMenu__Item--signout {
+  color: var(--color-error);
+  padding: var(--space-3) var(--space-4);
+}

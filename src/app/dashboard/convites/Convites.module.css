@@ -1,0 +1,12 @@
+.Convites { display: flex; flex-direction: column; gap: var(--space-6); max-width: 600px; }
+.Convites__Header {}
+.Convites__Title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+.Convites__Card { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); box-shadow: var(--shadow-sm); }
+.Convites__CardTitle { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.Convites__Form { display: flex; flex-direction: column; gap: var(--space-4); }
+.Convites__Success { font-size: var(--font-size-sm); color: var(--color-success); font-weight: var(--font-weight-medium); }
+.Convites__List { list-style: none; display: flex; flex-direction: column; }
+.Convites__Item { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.Convites__Item:last-child { border-bottom: none; }
+.Convites__Email { flex: 1; font-size: var(--font-size-base); color: var(--color-text); }
+.Convites__Date { font-size: var(--font-size-xs); color: var(--color-text-muted); }

@@ -1,0 +1,15 @@
+.HorariosSemanais { display: flex; flex-direction: column; gap: var(--space-6); max-width: 600px; }
+.HorariosSemanais__Header {}
+.HorariosSemanais__Title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+.HorariosSemanais__Card { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.HorariosSemanais__Row { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); flex-wrap: wrap; }
+.HorariosSemanais__Row:last-child { border-bottom: none; }
+.HorariosSemanais__DayToggle { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; min-width: 120px; }
+.HorariosSemanais__DayName { font-weight: var(--font-weight-medium); font-size: var(--font-size-base); transition: color var(--transition-fast); }
+.HorariosSemanais__DayName--disabled { color: var(--color-neutral-400); }
+.HorariosSemanais__Slots { display: flex; align-items: center; gap: var(--space-2); }
+.HorariosSemanais__TimeInput { height: 36px; padding: 0 var(--space-2); font-family: var(--font-body); font-size: var(--font-size-sm); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text); background-color: var(--color-surface); outline: none; transition: border-color var(--transition-fast); }
+.HorariosSemanais__TimeInput:focus { border-color: var(--color-primary); }
+.HorariosSemanais__Sep { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.HorariosSemanais__Closed { font-size: var(--font-size-sm); color: var(--color-neutral-400); }
+.HorariosSemanais__Saved { font-size: var(--font-size-sm); color: var(--color-success); font-weight: var(--font-weight-medium); }

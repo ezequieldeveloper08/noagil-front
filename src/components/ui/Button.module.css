@@ -1,0 +1,117 @@
+.Button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+}
+
+.Button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.Button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.Button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ─── Variants ───────────────────────────────────────── */
+.Button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.Button--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.Button--secondary {
+  background-color: var(--color-neutral-100);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.Button--secondary:hover:not(:disabled) {
+  background-color: var(--color-neutral-200);
+}
+
+.Button--ghost {
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.Button--ghost:hover:not(:disabled) {
+  background-color: var(--color-neutral-100);
+}
+
+.Button--danger {
+  background-color: var(--color-error);
+  color: var(--color-text-inverse);
+}
+
+.Button--danger:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* ─── Sizes ──────────────────────────────────────────── */
+.Button--sm {
+  font-size: var(--font-size-sm);
+  padding: var(--space-2) var(--space-3);
+  height: 32px;
+}
+
+.Button--md {
+  font-size: var(--font-size-base);
+  padding: var(--space-2) var(--space-6);
+  height: 40px;
+}
+
+.Button--lg {
+  font-size: var(--font-size-md);
+  padding: var(--space-3) var(--space-8);
+  height: 48px;
+}
+
+/* ─── Full Width ─────────────────────────────────────── */
+.Button--fullWidth {
+  width: 100%;
+}
+
+/* ─── Loading ────────────────────────────────────────── */
+.Button--loading {
+  cursor: wait;
+}
+
+.Button__Spinner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: var(--radius-full);
+  animation: ButtonSpin 0.7s linear infinite;
+}
+
+.Button__TextHidden {
+  opacity: 0;
+}
+
+@keyframes ButtonSpin {
+  to { transform: rotate(360deg); }
+}

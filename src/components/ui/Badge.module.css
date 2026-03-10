@@ -1,0 +1,16 @@
+.Badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+  line-height: var(--line-height-snug);
+}
+
+.Badge--primary  { background-color: rgba(85, 71, 210, 0.12); color: var(--color-primary); }
+.Badge--success  { background-color: rgba(39, 168, 95, 0.12);  color: var(--color-success); }
+.Badge--warning  { background-color: rgba(224, 138, 26, 0.12); color: var(--color-warning); }
+.Badge--error    { background-color: rgba(217, 64, 64, 0.12);  color: var(--color-error); }
+.Badge--neutral  { background-color: var(--color-neutral-100); color: var(--color-neutral-600); }

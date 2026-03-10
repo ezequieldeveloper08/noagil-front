@@ -1,0 +1,125 @@
+.LoginForm {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.LoginForm__Header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.LoginForm__LogoMobile {
+  display: block;
+}
+
+@media (min-width: 860px) {
+  .LoginForm__LogoMobile { display: none; }
+}
+
+.LoginForm__Title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.LoginForm__Subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.LoginForm__Alert {
+  padding: var(--space-3) var(--space-4);
+  background-color: rgba(217, 64, 64, 0.10);
+  border: 1px solid rgba(217, 64, 64, 0.30);
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.LoginForm__Form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.LoginForm__ForgotRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.LoginForm__ForgotLink {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.LoginForm__ForgotLink:hover {
+  text-decoration: underline;
+}
+
+.LoginForm__Divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.LoginForm__Divider::before,
+.LoginForm__Divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.LoginForm__Social {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.LoginForm__SocialBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  flex: 1;
+  justify-content: center;
+}
+
+.LoginForm__SocialBtn:hover {
+  background-color: var(--color-neutral-100);
+  border-color: var(--color-neutral-300);
+}
+
+.LoginForm__SocialBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.LoginForm__Register {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.LoginForm__RegisterLink {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}

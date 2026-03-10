@@ -1,0 +1,113 @@
+.CookieConsent {
+  position: fixed;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  z-index: 100;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: CookieSlideIn var(--transition-base) ease;
+}
+
+@keyframes CookieSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.CookieConsent__Content {
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.CookieConsent__Text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+}
+
+.CookieConsent__Link {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.CookieConsent__Options {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.CookieConsent__Legend {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  padding: 0 var(--space-1);
+}
+
+.CookieConsent__Check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.CookieConsent__Check input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.CookieConsent__Actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.CookieConsent__TextBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.CookieConsent__TextBtn:hover {
+  color: var(--color-text);
+}
+
+@media (min-width: 860px) {
+  .CookieConsent {
+    left: auto;
+    max-width: 480px;
+    right: var(--space-6);
+    bottom: var(--space-6);
+  }
+
+  .CookieConsent__Content {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .CookieConsent__Text {
+    flex: 1;
+    margin: 0;
+  }
+
+  .CookieConsent__Actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

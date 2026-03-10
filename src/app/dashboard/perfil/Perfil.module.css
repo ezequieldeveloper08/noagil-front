@@ -1,0 +1,10 @@
+.Perfil { display: flex; flex-direction: column; gap: var(--space-6); }
+.Perfil__Header {}
+.Perfil__Title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+.Perfil__Grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 860px) { .Perfil__Grid { grid-template-columns: repeat(3, 1fr); } }
+.Perfil__Card { display: flex; flex-direction: column; gap: var(--space-3); background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); text-decoration: none; color: inherit; box-shadow: var(--shadow-sm); transition: box-shadow var(--transition-fast), border-color var(--transition-fast); }
+.Perfil__Card:hover { box-shadow: var(--shadow-md); border-color: var(--color-primary-light); }
+.Perfil__CardIcon { font-size: 2rem; }
+.Perfil__CardTitle { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.Perfil__CardDesc { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: var(--line-height-relaxed); }

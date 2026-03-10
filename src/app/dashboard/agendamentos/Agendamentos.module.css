@@ -1,0 +1,77 @@
+.Agendamentos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.Agendamentos__Header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.Agendamentos__Title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.Agendamentos__Card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.Agendamentos__Table {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+  min-width: 640px;
+}
+
+.Agendamentos__Head {
+  display: contents;
+}
+
+.Agendamentos__Head > span {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--color-neutral-50);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.Agendamentos__Row {
+  display: contents;
+}
+
+.Agendamentos__Row > span {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.Agendamentos__Row:last-child > span {
+  border-bottom: none;
+}
+
+.Agendamentos__PatientName {
+  font-weight: var(--font-weight-medium);
+}
+
+.Agendamentos__PatientPhone {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,101 @@
+.RegisterForm {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.RegisterForm__Header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.RegisterForm__Title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.RegisterForm__Subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.RegisterForm__Steps {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.RegisterForm__Step {
+  height: 4px;
+  width: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-neutral-200);
+  transition: background-color var(--transition-base);
+}
+
+.RegisterForm__Step--active {
+  background-color: var(--color-primary);
+}
+
+.RegisterForm__Form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.RegisterForm__BtnRow {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.RegisterForm__Divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.RegisterForm__Divider::before,
+.RegisterForm__Divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.RegisterForm__SocialBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  width: 100%;
+}
+
+.RegisterForm__SocialBtn:hover {
+  background-color: var(--color-neutral-100);
+}
+
+.RegisterForm__Login {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.RegisterForm__LoginLink {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}

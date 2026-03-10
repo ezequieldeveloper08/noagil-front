@@ -1,0 +1,11 @@
+.Servicos { display: flex; flex-direction: column; gap: var(--space-6); }
+.Servicos__Header { display: flex; align-items: center; justify-content: space-between; }
+.Servicos__Title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+.Servicos__List { list-style: none; background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.Servicos__Item { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+.Servicos__Item:last-child { border-bottom: none; }
+.Servicos__Name { flex: 1; font-weight: var(--font-weight-medium); }
+.Servicos__Duration { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.Servicos__Price { font-size: var(--font-size-sm); color: var(--color-primary); font-weight: var(--font-weight-semibold); }
+.Servicos__Form { display: flex; flex-direction: column; gap: var(--space-4); }
+.Servicos__ModalActions { display: flex; justify-content: flex-end; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }

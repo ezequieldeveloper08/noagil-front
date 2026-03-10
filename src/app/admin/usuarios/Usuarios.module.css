@@ -1,0 +1,14 @@
+.Usuarios { display: flex; flex-direction: column; gap: var(--space-6); }
+.Usuarios__Header { display: flex; align-items: center; gap: var(--space-3); }
+.Usuarios__Title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+.Usuarios__Count { font-size: var(--font-size-sm); color: var(--color-text-muted); background-color: var(--color-neutral-100); padding: 2px var(--space-3); border-radius: var(--radius-full); }
+.Usuarios__Card { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); overflow-x: auto; }
+.Usuarios__Table { display: grid; grid-template-columns: 2fr 1fr 1fr auto; min-width: 560px; }
+.Usuarios__Head { display: contents; }
+.Usuarios__Head > span { padding: var(--space-3) var(--space-4); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em; background-color: var(--color-neutral-50); border-bottom: 1px solid var(--color-border); }
+.Usuarios__Row { display: contents; }
+.Usuarios__Row > span { padding: var(--space-3) var(--space-4); font-size: var(--font-size-base); color: var(--color-text); border-bottom: 1px solid var(--color-border); display: flex; align-items: center; }
+.Usuarios__Row:last-child > span { border-bottom: none; }
+.Usuarios__UserCell { display: flex; align-items: center; gap: var(--space-3); }
+.Usuarios__UserName { font-weight: var(--font-weight-medium); }
+.Usuarios__UserEmail { font-size: var(--font-size-xs); color: var(--color-text-muted); }

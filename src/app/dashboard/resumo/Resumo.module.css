@@ -1,0 +1,492 @@
+/* ─── Page layout ────────────────────────────────────────── */
+.Resumo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Inner fafafa container ─────────────────────────────── */
+/* Figma: bg-#fafafa rounded-8 p-24 gap-24 full-height        */
+.Resumo__Container {
+  flex: 1;
+  background-color: var(--color-content-bg); /* #FAFAFA */
+  border-radius: 8px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ─── Stat Cards Row ─────────────────────────────────────── */
+.Resumo__Stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* 3 colunas a partir de 1200px */
+@media (min-width: 1200px) {
+  .Resumo__Stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ─── Stat Card ──────────────────────────────────────────── */
+/* Figma: bg-white h-159 p-24 rounded-8 shadow-card no-border */
+.StatCard {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-sm);        /* Figma: rounded-8, token = 6px */
+  padding: var(--space-6);               /* Figma: p-24 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-card);        /* Figma: 0px 1px 0px 0px rgba(79,127,163,0.2) */
+}
+
+.StatCard__Header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+}
+
+/* Figma: 16px Regular #9d9d9d */
+.StatCard__Label {
+  font-size: var(--font-size-base);      /* 16px at desktop */
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+.StatCard__Filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.StatCard__Filter:hover {
+  background-color: var(--color-neutral-100);
+  color: var(--color-text);
+}
+
+/* Dropdown wrapper */
+.StatCard__FilterWrap {
+  position: relative;
+}
+
+.StatCard__Dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 20;
+  list-style: none;
+  min-width: 100px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.StatCard__DropdownItem {
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.StatCard__DropdownItem:hover {
+  background-color: var(--color-neutral-100);
+}
+
+.StatCard__DropdownItem--active {
+  color: var(--color-primary);
+  background-color: var(--color-neutral-50);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Progress bar — Figma: ChartLine bg-#fafafa border-#f2f2f2 rounded-4 h-20 */
+.StatCard__BarTrack {
+  height: 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-content-bg);
+  border: 1px solid #F2F2F2;
+  overflow: hidden;
+  position: relative;
+}
+
+.StatCard__BarFill {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-primary);
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 4px,
+    var(--color-secondary) 4px,
+    var(--color-secondary) 8px
+  );
+  transition: width var(--transition-slow);
+}
+
+.StatCard__Bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.StatCard__ValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+/* Figma: 32px Bold */
+.StatCard__Value {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);        /* 2rem = 32px base, scales up at desktop */
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+/* Figma: 12px #9d9d9d */
+.StatCard__SubLabel {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.StatCard__Trend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.StatCard__Trend--up   { color: var(--color-success); }
+.StatCard__Trend--down { color: var(--color-error); }
+
+/* ─── Chart Section (outer card) ─────────────────────────── */
+/* Figma: bg-white p-24 rounded-8 shadow-card no-border       */
+.Resumo__ChartSection {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-sm);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow: visible;
+}
+
+.Resumo__ChartHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 20px;
+}
+
+/* Figma: 16px Regular #9d9d9d */
+.Resumo__ChartTitle {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+/* ─── Chart Body: chart + stats side by side ─────────────── */
+.Resumo__ChartBody {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+@media (max-width: 859px) {
+  .Resumo__ChartBody {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ─── Mobile (≤ 480px) ───────────────────────────────────── */
+@media (max-width: 480px) {
+  /* Padding interno menor */
+  .Resumo__Container {
+    padding: var(--space-4);
+    gap: var(--space-4);
+    border-radius: 0;
+  }
+
+  /* ChartStats: coluna única, padding 8px, borda 8px, sem trends */
+  .Resumo__ChartStats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);       /* 8px */
+    padding: var(--space-2);   /* 8px */
+    border-radius: 8px;
+    width: 100%;
+    min-height: auto;
+  }
+
+  .ChartStat__Value { font-size: var(--font-size-2xl); }  /* 24px */
+
+  .ChartStat__Trend        { display: none; }
+  .Resumo__ChartStatsNote  { display: none; }
+
+  /* Chart seção: padding menor */
+  .Resumo__ChartSection {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  /* Stat cards: padding menor */
+  .StatCard {
+    padding: var(--space-2); /* 8px */
+  }
+
+}
+
+/* ─── CSS flex bar chart ─────────────────────────────────── */
+.Chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 180px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 860px) {
+  .Chart { flex: 1 0 0; }
+}
+
+.Chart__Col {
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.Chart__ColInner {
+  flex: 1;
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.Chart__BgBar {
+  position: absolute;
+  inset: 0;
+  background-color: #DFDEE1;
+  border-radius: inherit;
+}
+
+.Chart__FillBar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-secondary);
+  border-radius: inherit;
+}
+
+.Chart__FillBar--active {
+  background-color: var(--color-primary);
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 4px,
+    rgba(255, 255, 255, 0.2) 4px,
+    rgba(255, 255, 255, 0.2) 8px
+  );
+}
+
+.Chart__Label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  text-align: center;
+  line-height: var(--line-height-tight);
+  flex-shrink: 0;
+}
+
+/* ─── Chart Stats card (inner) ───────────────────────────── */
+/* Figma: bg-#fafafa h-252 w-340 p-24 rounded-8 shadow-card  */
+.Resumo__ChartStats {
+  background-color: var(--color-content-bg);
+  border-radius: var(--radius-sm);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex-shrink: 0;
+  width: 340px;                          /* Figma: w-340 */
+  min-height: 252px;                     /* Figma: h-252 */
+}
+
+@media (max-width: 859px) {
+  .Resumo__ChartStats {
+    width: 100%;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-2); /* 8px */
+    gap: var(--space-2);     /* 8px */
+  }
+
+  /* Stat cards: padding menor */
+  .StatCard {
+    padding: var(--space-2); /* 8px */
+  }
+
+  /* Chart: apenas 4 colunas em mobile/tablet */
+  .Chart__Col:nth-child(n+5) { display: none; }
+}
+
+.ChartStat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ChartStat__Content {
+  display: flex;
+  flex: 1 0 0;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Figma: 32px Bold */
+.ChartStat__Value {
+  font-family: var(--font-body);
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Figma: 12px Regular #9d9d9d */
+.ChartStat__Label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ChartStat__Trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  flex-shrink: 0;
+}
+
+.ChartStat__Trend--up   { color: var(--color-success); }
+.ChartStat__Trend--down { color: var(--color-error); }
+
+/* Figma: 11px Regular #9d9d9d — comparison note at bottom of stats panel */
+.Resumo__ChartStatsNote {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* ─── Patients section ───────────────────────────────────── */
+/* Figma: flex-col gap-16, title outside list, no outer card  */
+.Resumo__Patients {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Figma: 20px SemiBold black */
+.Resumo__SectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem); /* ~18–20px, stable across breakpoints */
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+/* gap-8 between cards */
+.Resumo__PatientList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ─── Patient Row — each is an independent card ─────────── */
+/* Figma: bg-white h-90 p-24 rounded-8 shadow-card           */
+.PatientRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-sm);
+  padding: var(--space-6);              /* Figma: p-24 */
+  min-height: 90px;                     /* Figma: h-90 */
+  box-shadow: var(--shadow-card);
+}
+
+/* Deve vir APÓS a regra base para vencer na cascata */
+@media (max-width: 859px) {
+  .PatientRow {
+    padding: var(--space-2); /* 8px — de 320px até 859px */
+    min-height: auto;
+  }
+}
+
+.PatientRow__Info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.PatientRow__Name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.PatientRow__Since {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.PatientRow__Rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.PatientRow__RatingValue {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}

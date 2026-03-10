@@ -1,0 +1,136 @@
+.TopBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6);              /* Figma: p-24 */
+  background-color: var(--color-surface);
+  /* no border-bottom — Figma: clean separation via bg contrast */
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+/* ─── Search ─────────────────────────────────────────────── */
+.TopBar__Search {
+  position: relative;
+  width: 272px;                         /* Figma: w-272 */
+  flex-shrink: 0;
+}
+
+.TopBar__SearchIcon {
+  position: absolute;
+  left: var(--space-4);                 /* Figma: px-16 */
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-neutral-400);
+  pointer-events: none;
+}
+
+.TopBar__SearchInput {
+  width: 100%;
+  height: 44px;                         /* Figma: h-44 */
+  padding: 0 var(--space-4) 0 40px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid rgba(157, 157, 157, 0.15); /* Figma */
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.TopBar__SearchInput::placeholder {
+  color: var(--color-neutral-400);
+}
+
+.TopBar__SearchInput:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(85, 71, 210, 0.10);
+}
+
+/* Mobile search icon button — hidden by default, shown at ≤ 480px */
+.TopBar__SearchBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-neutral-400);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.TopBar__SearchBtn:hover {
+  background-color: var(--color-neutral-100);
+  color: var(--color-text);
+}
+
+@media (max-width: 480px) {
+  .TopBar {
+    padding: var(--space-3) var(--space-4); /* 12px 16px */
+    gap: var(--space-3);
+  }
+
+  .TopBar__Search {
+    width: 100%;        /* ocupa largura disponível em mobile */
+    flex-shrink: 1;
+  }
+}
+
+/* ─── User ───────────────────────────────────────────────── */
+.TopBar__User {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.TopBar__UserInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+@media (max-width: 859px) {
+  .TopBar__UserInfo { display: none; }
+}
+
+/* Figma: 16px Regular black */
+.TopBar__UserName {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+/* Figma: 16px Regular #9d9d9d */
+.TopBar__UserEmail {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+/* ─── AvatarMenu overrides (TopBar context) ──────────────── */
+/* Figma: only the avatar circle is visible — no name text,
+   no chevron — the UserInfo block above handles name/email.  */
+.TopBar__User :global([class*="AvatarMenu__Name"]) {
+  display: none;
+}
+
+.TopBar__User :global([class*="AvatarMenu__Trigger"]) > svg {
+  display: none;
+}
+
+/* Figma: avatar 40×40 border-2 border-primary rounded-full */
+.TopBar__User :global([class*="Avatar--md"]) {
+  border: 2px solid var(--color-primary);
+}

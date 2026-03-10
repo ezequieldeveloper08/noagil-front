@@ -1,0 +1,13 @@
+.MeusSites { display: flex; flex-direction: column; gap: var(--space-6); max-width: 640px; }
+.MeusSites__Header {}
+.MeusSites__Title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+.MeusSites__Card { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); box-shadow: var(--shadow-sm); }
+.MeusSites__CardTitle { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.MeusSites__Form { display: flex; flex-direction: column; gap: var(--space-4); }
+.MeusSites__Row { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+@media (min-width: 860px) { .MeusSites__Row { grid-template-columns: 1fr 2fr; } }
+.MeusSites__List { list-style: none; background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.MeusSites__Item { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+.MeusSites__Item:last-child { border-bottom: none; }
+.MeusSites__Label { font-weight: var(--font-weight-medium); min-width: 140px; }
+.MeusSites__Url { font-size: var(--font-size-sm); color: var(--color-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

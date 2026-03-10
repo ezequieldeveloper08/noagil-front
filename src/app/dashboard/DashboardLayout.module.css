@@ -1,0 +1,30 @@
+.DashboardLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.DashboardLayout__Main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: visible;
+}
+
+/* Content area scrolls independently (TopBar stays sticky) */
+
+.DashboardLayout__Content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-6) var(--space-6);
+  min-height: 0;
+  background-color: var(--color-surface); /* #ffffff */
+}
+
+@media (max-width: 480px) {
+  .DashboardLayout__Content {
+    padding: 0 var(--space-3) var(--space-3); /* 12px */
+  }
+}

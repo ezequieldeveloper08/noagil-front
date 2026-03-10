@@ -1,0 +1,82 @@
+.Modal {
+  position: fixed;
+  inset: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.Modal::backdrop {
+  background-color: rgba(30, 28, 58, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.Modal__Content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: calc(100% - var(--space-8));
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Sizes */
+.Modal--sm .Modal__Content  { max-width: 400px; }
+.Modal--md .Modal__Content  { max-width: 560px; }
+.Modal--lg .Modal__Content  { max-width: 760px; }
+
+.Modal__Header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.Modal__Title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.Modal__Close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-neutral-500);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.Modal__Close:hover {
+  background-color: var(--color-neutral-100);
+  color: var(--color-text);
+}
+
+.Modal__Close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.Modal__Body {
+  padding: var(--space-6);
+  overflow-y: auto;
+  flex: 1;
+}

@@ -1,0 +1,12 @@
+.LocaisAtendimento { display: flex; flex-direction: column; gap: var(--space-6); }
+.LocaisAtendimento__Header { display: flex; align-items: center; justify-content: space-between; }
+.LocaisAtendimento__Title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); }
+.LocaisAtendimento__List { list-style: none; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 860px) { .LocaisAtendimento__List { grid-template-columns: 1fr 1fr; } }
+.LocaisAtendimento__Card { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); box-shadow: var(--shadow-sm); }
+.LocaisAtendimento__Name { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.LocaisAtendimento__Address { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.LocaisAtendimento__Phone { font-size: var(--font-size-sm); color: var(--color-primary); }
+.LocaisAtendimento__Form { display: flex; flex-direction: column; gap: var(--space-4); }
+.LocaisAtendimento__Row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); }
+.LocaisAtendimento__Actions { display: flex; justify-content: flex-end; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
